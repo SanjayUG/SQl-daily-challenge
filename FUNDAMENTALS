@@ -10,7 +10,6 @@ OFFSET      -- skip rows (for pagination)
 
 ---
 
-
 🔹 2. SQL Operators
 =      -- equal
 <> or !=  -- not equal
