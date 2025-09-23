@@ -178,3 +178,29 @@ SELECT department_id, MIN(salary) AS min_sal, MAX(salary) AS max_sal
 FROM Employees
 GROUP BY department_id
 HAVING MIN(salary) < 30000 AND MAX(salary) > 80000;
+
+
+Write a SQL query to find the names of employees who have the same salary in each
+department.
+SELECT
+    employee_name,
+    department_id,
+    salary
+FROM
+    employees
+WHERE
+    (department_id, salary) IN (
+        SELECT
+            department_id,
+            salary
+        FROM
+            employees
+        GROUP BY
+            department_id,
+            salary
+        HAVING
+            COUNT(*) > 1
+    )
+ORDER BY
+    department_id,
+    salary;
